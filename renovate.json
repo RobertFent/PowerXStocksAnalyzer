@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Run weekly by the home-server repository's jobs/ stack (jobs/README.md there). One grouped PR for the base image and the PyPI pins, never automerged: the home server rebuilds this repository's image every morning from whatever is checked out.",
+  "description": "Run daily by the home-server repository's jobs/ stack (jobs/README.md there). One grouped PR for the base image and the PyPI pins, never automerged: the home server rebuilds this repository's image every morning from whatever is checked out.",
   "extends": [
     "config:recommended"
   ],
@@ -14,7 +14,7 @@
       "groupSlug": "all-dependencies",
       "automerge": false,
       "prBodyNotes": [
-        "After merging, on the home server: `git fetch && git log --stat HEAD..origin/main` in the checkout (only commits you made or merged), then `git pull`. The next 07:00 run builds and uses it; `sudo systemctl start home-server-stocks.service` to try it now."
+        "Do not merge this on GitHub: the home server pulls only YubiKey-signed commits. Cherry-pick it signed on the laptop, push, then on the server `make pull-stocks` (home-server repository, jobs/README.md). The next 07:00 run builds and uses it; `sudo systemctl start home-server-stocks.service` to try it now."
       ]
     }
   ]
