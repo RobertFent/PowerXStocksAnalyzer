@@ -16,6 +16,29 @@
       "prBodyNotes": [
         "Do not merge this on GitHub: the home server pulls only YubiKey-signed commits. Cherry-pick it signed on the laptop, push, then on the server `make pull-stocks` (home-server repository, jobs/README.md). The next 07:00 run builds and uses it; `sudo systemctl start home-server-stocks.service` to try it now."
       ]
+    },
+    {
+      "description": "Python stays below 3.14: pandas-ta needs numba, which does not install on 3.14+ (the build failed on 3.15.2, 2026-12-04). Lift this once numba supports the newer Python.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "python"
+      ],
+      "allowedVersions": "<3.14"
+    },
+    {
+      "description": "numpy stays below 2.3 in the server job (requirements.txt; analyser/ has its own numba): pandas-ta 0.4.71b0 pins numba 0.61.2, which needs numpy<2.3 (the build failed on 2.5.5, 2026-12-04). Lift with a pandas-ta that allows a newer numba.",
+      "matchDatasources": [
+        "pypi"
+      ],
+      "matchPackageNames": [
+        "numpy"
+      ],
+      "allowedVersions": "<2.3",
+      "matchFileNames": [
+        "requirements.txt"
+      ]
     }
   ]
 }
