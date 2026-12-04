@@ -2,8 +2,8 @@
 beautifulsoup4==4.14.2
 numba==0.61.2
 numpy==2.2.6
-pandas==2.3.3
-pyarrow==21.0.0
+pandas==3.1.2
+pyarrow==26.0.1
 requests==2.32.5
 tqdm==4.67.1
-yfinance==0.2.66
+yfinance==1.8.0
