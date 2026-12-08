@@ -3,7 +3,7 @@ beautifulsoup4==4.15.0
 numpy==2.2.6
 pandas==2.3.3
 pandas-ta==0.4.71b0
-pandas_market_calendars==5.7.0
+pandas_market_calendars==5.7.1
 psycopg2==2.9.13
 python-dotenv==1.2.4
 pytz==2025.2
@@ -13,5 +13,5 @@ yfinance==0.2.66
 
 # typing (mypy / Pylance)
 pandas-stubs==3.1.2.261202
-types-psycopg2==2.9.21.20261204
+types-psycopg2==2.9.21.20261206
 types-tqdm==4.70.0.20261204
